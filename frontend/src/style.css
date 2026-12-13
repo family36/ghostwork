@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --mint: #74f2c4;
+  --red: #ff737f;
+  --violet: #bdabff;
+  --border: #2b3543;
+  --muted: #a4afbe;
+  --mono: 'SFMono-Regular', Consolas, monospace;
+}
+body {
+  background: radial-gradient(ellipse at 20% 0%, #14282b 0, transparent 48%), #0a0f16;
+  color: #eff5fa;
+  font: 15px/1.5 Inter, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+}
+header { padding: 24px 0; border-bottom: 1px solid var(--border); }
+.brand { font-size: 24px; font-weight: 750; letter-spacing: -.04em; }
+svg, .mint, .eyebrow, .status { color: var(--mint); }
+button { border-radius: 9px; font-weight: 650; transition: .18s; }
+button:enabled:hover { filter: brightness(1.13); transform: translateY(-1px); }
+button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+button:disabled { cursor: default; }
+.switch { display: flex; padding: 4px; border: 1px solid var(--border); background: #0b1018; border-radius: 12px; }
+.switch button { padding: 8px 18px; color: var(--muted); font-size: 14px; }
+.switch [aria-pressed=true] { background: #283543; color: white; }
+.intro { padding: 32px 0 26px; }
+.eyebrow { text-transform: uppercase; font: 12px var(--mono); letter-spacing: .14em; }
+h1 { font-size: clamp(28px, 3.25vw, 44px); font-weight: 700; line-height: 1.15; letter-spacing: -.045em; margin: 10px 0; }
+h1 span, p, .sub, small, .legend, .axis, .card div { color: var(--muted); }
+h2 { font-size: 19px; font-weight: 650; letter-spacing: -.025em; }
+.panel, .card { background: #111923; border: 1px solid var(--border); border-radius: 16px; }
+.panel { padding: clamp(16px, 2vw, 26px); }
+.sub, small, .totals, .chip, .card b { font: 13px/1.6 var(--mono); }
+small { display: block; margin-top: 16px; }
+.project { margin-top: 24px; padding: 16px; background: #0c131c; border-radius: 10px; color: var(--muted); font-size: 14px; }
+h3 { color: white; font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+h3 span { color: var(--violet); font: 14px var(--mono); }
+.status { font-size: 30px; letter-spacing: -.04em; font-weight: 650; }
+.alert { color: var(--red); }
+.start, .stop { width: 100%; padding: 13px 5px; font-size: 14px; }
+.start { background: var(--mint); color: #092016; }
+.stop { background: #ed4357; color: white; margin-top: 10px; letter-spacing: .08em; }
+.start:disabled, .stop:disabled { opacity: .45; }
+.chip { padding: 3px 10px; border-radius: 20px; background: #222c3b; }
+.waterfall { --label: 165px; --row: 27px; margin: 34px 0 14px; font: 12px var(--mono); }
+.axis { position: relative; margin-left: var(--label); display: flex; justify-content: space-between; height: 22px; }
+.marker { position: absolute; top: 0; height: calc(22px + 9 * var(--row)); border-left: 2px solid var(--red); z-index: 1; pointer-events: none; }
+.marker strong { position: absolute; bottom: 100%; white-space: nowrap; background: var(--red); color: #260710; padding: 3px 6px; border-radius: 4px; }
+.track { display: grid; grid-template-columns: var(--label) 1fr; align-items: center; height: var(--row); }
+.dim { color: #79869a; }
+.gridlines { height: 100%; position: relative; border-right: 1px solid var(--border); background: linear-gradient(to right, var(--border) 1px, transparent 1px) 0 0 / 25% 100%; }
+.gridlines::before { content: ''; position: absolute; inset: 6px 0; background: #ffffff04; }
+.bar { position: absolute; height: 12px; top: 7px; border-radius: 3px; min-width: 2px; }
+.model, .legend span:first-child::before { background: var(--violet); }
+.tool, .legend span:nth-child(2)::before { background: var(--mint); }
+.ghost, .failed, .legend span:nth-child(3)::before { background: var(--red); }
+.cancelled { background: repeating-linear-gradient(120deg, #9ba7b6 0 2px, #414f62 2px 5px); }
+.running { box-shadow: 0 0 10px #ffffff42; }
+.legend { font-size: 12px; }
+.legend span:nth-child(-n+3)::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 2px; }
+.totals { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--border); padding-top: 14px; margin-top: 18px; }
+.card { padding: 16px; font-size: 14px; }
+h4 { font-weight: 600; margin-bottom: 12px; }
+.card div + div { margin-top: 6px; }
+@media (max-width: 580px) {
+  .waterfall { --label: 123px; font-size: 10px; }
+  .axis { font-size: 9px; }
+  .marker strong { white-space: normal; width: 64px; }
+  .switch button { padding: 8px 12px; }
+}

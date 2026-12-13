@@ -1,0 +1,195 @@
+{
+  "project": "Project Northstar v2.4.0",
+  "issues": [
+    {
+      "id": "NS-410",
+      "title": "Rollback loses tenant routing",
+      "status": "open",
+      "severity": "blocker"
+    },
+    {
+      "id": "NS-411",
+      "title": "Migration locks invoice writes",
+      "status": "open",
+      "severity": "blocker"
+    },
+    {
+      "id": "NS-412",
+      "title": "CLI help typo",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-413",
+      "title": "Retry badge stale",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-414",
+      "title": "Export omits locale",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-415",
+      "title": "Slow audit query",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-416",
+      "title": "Dark theme contrast",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-417",
+      "title": "Missing API example",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-418",
+      "title": "Cache churn",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-419",
+      "title": "Filter reset",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-420",
+      "title": "Search pagination",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-421",
+      "title": "Webhook delay",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-422",
+      "title": "Empty state copy",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-423",
+      "title": "Metrics cardinality",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-424",
+      "title": "Queue lag",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-425",
+      "title": "Broken docs link",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-426",
+      "title": "Log formatting",
+      "status": "open",
+      "severity": "minor"
+    },
+    {
+      "id": "NS-427",
+      "title": "Keyboard focus",
+      "status": "open",
+      "severity": "minor"
+    }
+  ],
+  "ci": [
+    {
+      "job": "migration-rollback",
+      "status": "failed"
+    },
+    {
+      "job": "lint",
+      "status": "passed"
+    },
+    {
+      "job": "types",
+      "status": "passed"
+    },
+    {
+      "job": "unit",
+      "status": "passed"
+    },
+    {
+      "job": "integration",
+      "status": "passed"
+    },
+    {
+      "job": "build",
+      "status": "passed"
+    },
+    {
+      "job": "e2e",
+      "status": "passed"
+    },
+    {
+      "job": "accessibility",
+      "status": "passed"
+    },
+    {
+      "job": "security",
+      "status": "passed"
+    },
+    {
+      "job": "packaging",
+      "status": "passed"
+    },
+    {
+      "job": "smoke",
+      "status": "passed"
+    },
+    {
+      "job": "docs",
+      "status": "passed"
+    }
+  ],
+  "changes": [
+    "tenant router",
+    "billing schema",
+    "migration runner",
+    "invoice index",
+    "audit exporter",
+    "CLI flags",
+    "retry policy",
+    "billing tests",
+    "dashboard cards",
+    "theme tokens",
+    "CSV writer",
+    "release workflow",
+    "health endpoint",
+    "cache keys",
+    "search cursor",
+    "log redaction",
+    "webhook retry",
+    "API examples",
+    "job metrics",
+    "queue batching",
+    "focus ring",
+    "billing docs",
+    "staging config",
+    "version bump"
+  ],
+  "dependencies": {
+    "router": "3.2.1",
+    "migration-kit": "5.0.0",
+    "ui": "2.1.7"
+  },
+  "release_notes": "Adds tenant-aware billing and CSV exports. Apply schema migration before deploying the router. Rollback rehearsal required."
+}
